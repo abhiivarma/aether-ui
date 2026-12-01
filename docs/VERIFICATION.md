@@ -1,6 +1,6 @@
 # Verification record
 
-Date: 2026-12-01, Asia/Kolkata. Local environment: Windows, Node v26.13.1, npm 12.2.3. Dependency versions are pinned in package-lock.json. This record covers observed local results, not the unexecuted CI matrix.
+Date: 2026-12-01, Asia/Kolkata. Local environment: Windows, Node v26.13.1, npm 12.2.3. Dependency versions are pinned in package-lock.json. This record separates local checks from remote CI results.
 
 | Check | Result |
 | --- | --- |
@@ -20,6 +20,10 @@ Date: 2026-12-01, Asia/Kolkata. Local environment: Windows, Node v26.13.1, npm 1
 
 The final combined `npm run check` passed after the accessibility fixes and input boundary contrast change. It ran TypeScript, skill checks, nine unit/contrast tests, eight installer tests and both builds. The standalone validator ran separately. The browser suite runs against the built preview.
 
+## GitHub upload follow-up
+
+The 35 missing source, skill, documentation, gallery, test and workflow files were uploaded to main in commit `c7a2d62`. The first GitHub Actions run passed `npm ci` and `npm run check` on Ubuntu, but the Windows skill checker rejected valid CRLF frontmatter. A local fixture reproduced the failure. The checker now normalizes CRLF before validating; all eight skills pass with LF and CRLF fixtures. The follow-up remote run is pending at the time of this update. See the [Actions history](https://github.com/abhiivarma/aether-ui/actions) for the latest status.
+
 Installer scenarios cover zero-write dry runs, identical repeat installs, source/config conflicts before writes, directory/file collisions, Windows junctions and linked roots, invalid/traversal skill names, selected skill installation, instruction preservation, per-skill license retention, and CLI errors. They do not establish resistance to hostile concurrent directory mutation or abrupt power/process failure; see INSTALLER.md.
 
 Browser scenarios cover arrow-key tabs, native disclosure, form pending/failure states, a keyboard-focusable code scroller, page errors, axe checks tagged WCAG 2 A/AA and 2.1 AA, viewport overflow, reduced motion at load and during preference changes, native scrolling after Lenis teardown, anchor navigation, 320/390/768/1440 CSS-pixel widths and 200% root text size. Enlarged root text is a reflow sample, not an OS magnifier or an exact browser zoom simulation. Viewports are 1440×1000 and 390×844 for the main flows.
@@ -28,4 +32,4 @@ The first browser attempts exposed an invalid ARIA label and a mobile code scrol
 
 Screenshot inspection confirms the desktop and mobile hero composition, navigation, typography and spacing. Additional full-page screenshots are produced by the browser suite under test-results (ignored by Git). Copies of the viewport previews accompany the source archive in the parent outputs folder.
 
-Limits: no live Claude Code session or model-behavior evaluation was run. Compatibility is based on current official SKILL.md/project-folder documentation, validated frontmatter and bundled references. No Firefox, WebKit, real handset, screen-reader session, live email service, deployed site, public registry installation, or performance benchmark was tested. Automated accessibility checks and contrast tests are not a complete WCAG conformance audit. The CI workflow is supplied for Windows and Ubuntu with Node 24; it has not been run remotely. Public name ownership and trademark/domain availability are not established.
+Limits: no live Claude Code session or model-behavior evaluation was run. Compatibility is based on current official SKILL.md/project-folder documentation, validated frontmatter and bundled references. No Firefox, WebKit, real handset, screen-reader session, live email service, deployed site, public registry installation, or performance benchmark was tested. Automated accessibility checks and contrast tests are not a complete WCAG conformance audit. The CI workflow targets Windows and Ubuntu with Node 24; its initial results and follow-up status are described above. Public name ownership and trademark/domain availability are not established.

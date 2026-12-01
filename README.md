@@ -4,7 +4,7 @@
 
 An independent, local-first starter with 15 original React components, eight substantive Agent Skills, semantic design tokens and optional Motion, GSAP and Lenis adapters. The gallery previews every component. Original source and skills are MIT licensed. Claude Code compatibility does not imply affiliation, endorsement or partnership with Anthropic.
 
-**Local development only. Nothing has been published.** The npm name `aether-ui` is already registered to another author. Do not run `npx aether-ui` expecting this project. This checkout uses the private placeholder name `aether-ui-local`; it is neither reserved nor cleared as a release brand. See [name checks](docs/NAME_CHECKS.md).
+**Source is available on [GitHub](https://github.com/abhiivarma/aether-ui); there is no npm release of this project.** The npm name `aether-ui` is already registered to another author. Do not run `npx aether-ui` expecting this project. This checkout uses the private placeholder name `aether-ui-local`; it is neither reserved nor cleared as a release brand. See [name checks](docs/NAME_CHECKS.md).
 
 ## Run the repository
 
